@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Grupo Fiesta | Decoración Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
+
+        :root {
+            --bg-color: #FDFBF7;
+            --text-main: #1a1a1a;
+            --glass-menu: rgba(20, 20, 25, 0.85); /* Un poco más oscuro para legibilidad móvil */
+            --accent: #FF6B6B;
+            --soft-pink: #FF9AA2;
+            --soft-blue: #A2D9FF;
+            --soft-yellow: #FFEC99;
+            --soft-purple: #B39DDB;
+        }
+
+        html { 
+            scroll-behavior: smooth; 
+        }
+
+        /* --- SCROLLBAR PREMIUM PERSONALIZADO --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- PANTALLA DE INTRO PREMIUM --- */
+        #intro-loader {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity 1s cubic-bezier(0.77, 0, 0.175, 1), visibility 1s;
+        }
+
+        #intro-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Círculos decorativos de fondo en el Loader */
+        .loader-bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0;
+            animation: shape-entrance 2.5s ease-out forwards;
+        }
+
+        @keyframes shape-entrance {
+            0% { transform: scale(0) translate(0, 0); opacity: 0; }
+            30% { opacity: 0.6; }
+            100% { transform: scale(1.5) translate(var(--tx), var(--ty)); opacity: 0.3; }
+        }
+
+        .loader-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .loader-logo {
+            width: 220px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));
+            animation: logo-pop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        @keyframes logo-pop {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .loader-bar-container {
+            width: 180px;
+            height: 4px;
+            background: rgba(0,0,0,0.05);
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-progress {
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--soft-pink), var(--accent));
+            animation: progress-fill 2s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+        }
+
+        @keyframes progress-fill {
+            to { width: 100%; }
+        }
+
+        /* --- MENÚ FLOTANTE RESPONSIVE --- */
+        .top-menu-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            z-index: 1000;
+            width: auto;
+            max-width: 95%; /* Más ancho en móviles */
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .top-menu-container.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .glass-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--glass-menu);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            
+            /* Scroll horizontal en móviles pequeños */
+            overflow-x: visible; /* Cambiado de auto a visible para permitir dropdowns */
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
+            scrollbar-width: none; /* Ocultar scrollbar Firefox */
+        }
+        
+        @media (max-width: 480px) {
+            .glass-pill {
+                overflow-x: auto; /* Solo scroll en móviles muy pequeños */
+            }
+        }
+        
+        /* Ocultar scrollbar en Chrome/Safari/Opera */
+        .glass-pill::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tag {
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            flex-shrink: 0; /* Evitar que se aplasten */
+        }
+
+        .nav-tag:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .nav-tag.cart-btn {
+            background: rgba(255, 107, 107, 0.2);
+            color: #FF9AA2;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            margin-left: 5px;
+        }
+
+        /* --- MENÚ SOCIAL --- */
+        .social-trigger {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 15px;
+            background: var(--glass-menu);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 8px;
+            border-radius: 999px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .social-trigger:hover .social-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .social-icon {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            transition: transform 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+        }
+
+        .social-icon:hover {
+            color: var(--soft-pink);
+            transform: scale(1.2);
+        }
+
+        /* --- EFECTO BURBUJA --- */
+        .bubble-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: #ffffff;
+            z-index: 2000;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: scale(0);
+            transition: transform 0.7s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .bubble-overlay.active {
+            transform: scale(4); /* Más grande para asegurar cobertura en móviles largos */
+            pointer-events: auto;
+        }
+
+        .full-screen-content {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 2001;
+            opacity: 0;
+            visibility: hidden;
+            overflow-y: auto;
+            transition: opacity 0.4s ease 0.3s;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .full-screen-content.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- REVELACIÓN DE ELEMENTOS --- */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Tarjetas de Categoría */
+        .category-card {
+            height: 400px; /* Altura ajustada para móviles */
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @media (min-width: 768px) {
+            .category-card { height: 480px; }
+        }
+
+        .category-card:hover { transform: translateY(-12px); }
+        .category-card img {
+            transition: transform 1.2s ease;
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .category-card:hover img { transform: scale(1.1); }
+
+        /* Modal de Producto */
+        #product-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px; /* Padding reducido en móvil */
+        }
+        #product-modal.active { display: flex; }
+
+        /* --- CARRUSEL --- */
+        .carousel-container {
+            width: 100%;
+            padding: 20px 0;
+            background: #f1e1f8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-x 30s linear infinite;
+            gap: 15px;
+        }
+
+        @keyframes scroll-x {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .card-square-mini {
+            width: 160px; /* Más pequeño en móvil */
+            height: 100px;
+            flex-shrink: 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .card-square-mini { width: 200px; height: 130px; }
+        }
+
+        .img-wrapper-mini img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay-label-mini {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 800;
+            color: #333;
+            font-size: 0.6rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #f0fff4;
+            padding: 4rem 1.5rem; /* Padding lateral ajustado */
+            margin-top: 0;
+            position: relative;
+            z-index: 20;
+        }
+
+        .promo-card {
+            background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%);
+            border-radius: 32px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE CARGA MEJORADA -->
+    <div id="intro-loader">
+        <div class="loader-bg-shape" style="width:300px; height:300px; background:var(--soft-pink); --tx: -200px; --ty: -150px; animation-delay: 0s;"></div>
+        <div class="loader-bg-shape" style="width:250px; height:250px; background:var(--soft-blue); --tx: 250px; --ty: 200px; animation-delay: 0.2s;"></div>
+        <div class="loader-bg-shape" style="width:350px; height:350px; background:var(--soft-yellow); --tx: -100px; --ty: 250px; animation-delay: 0.4s;"></div>
+        <div class="loader-bg-shape" style="width:200px; height:200px; background:var(--soft-purple); --tx: 150px; --ty: -200px; animation-delay: 0.6s;"></div>
+        
+        <div class="loader-content">
+            <img src="img/logo.png" alt="Logo Grupo Fiesta" class="loader-logo">
+            <div class="loader-bar-container">
+                <div class="loader-progress"></div>
+            </div>
+            <p class="mt-4 text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase">Cargando Experiencias</p>
+        </div>
+    </div>
+
+    <div id="bubble" class="bubble-overlay"></div>
+
+    <!-- MODAL DE PRODUCTO -->
+    <div id="product-modal" onclick="closeProductModal()">
+        <div class="bg-white rounded-[32px] overflow-hidden max-w-4xl w-full flex flex-col md:flex-row shadow-2xl transition-all transform scale-90 opacity-0 duration-500 max-h-[90vh] md:max-h-none overflow-y-auto" id="product-card" onclick="event.stopPropagation()">
+            <div class="md:w-1/2 h-64 md:h-auto bg-gray-100 relative shrink-0">
+                <img id="modal-img" src="" class="w-full h-full object-cover">
+            </div>
+            <div class="md:w-1/2 p-6 md:p-12 flex flex-col justify-center">
+                <span class="text-[#FF6B6B] font-bold tracking-widest text-xs uppercase mb-2">Diseño Premium</span>
+                <h2 id="modal-title" class="text-2xl md:text-4xl font-black mb-4 leading-tight">Cargando...</h2>
+                <p class="text-gray-500 mb-8 leading-relaxed text-sm md:text-base">Personaliza colores y detalles. Todos nuestros diseños incluyen instalación y materiales de la más alta calidad.</p>
+                <div class="flex flex-col gap-3">
+                    <button id="btn-whatsapp" class="bg-[#25D366] text-white py-3 md:py-4 rounded-2xl font-bold flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform text-sm md:text-base">
+                        <i class="fab fa-whatsapp text-lg md:text-xl"></i> Consultar Diseño
+                    </button>
+                    <button id="btn-add-cart-action" class="bg-black text-white py-3 md:py-4 rounded-2xl font-bold hover:bg-gray-800 transition-colors text-sm md:text-base">
+                        Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO DE GALERÍAS Y PANTALLA COMPLETA -->
+    <div id="overlay-content" class="full-screen-content">
+        <div id="inner-content-area" class="max-w-7xl mx-auto p-6 md:p-8 pt-20 md:pt-32 pb-20">
+            <!-- Contenido dinámico (Galería, Carrito, Ubicaciones) -->
+        </div>
+        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[2002]">
+            <button class="bg-black text-white px-6 py-3 rounded-full font-bold shadow-2xl hover:scale-110 transition-transform text-sm md:text-base tracking-widest" onclick="closeOverlay()">
+                CERRAR
+            </button>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <div class="top-menu-container" id="mainMenu">
+        <div class="glass-pill">
+            <div class="nav-tag social-trigger">
+                <i class="fas fa-share-alt"></i>
+                <div class="social-dropdown">
+                    <a href="https://www.facebook.com/bysuperfiestavhsa/?locale=es_LA" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/grupo_fiesta_vhsa_ta/?hl=es-la" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://mx.pinterest.com/grupofiestamex/" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="https://www.tiktok.com/@grupo.fiesta.vhsa" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/5215522442233?text=Hola%20 Grupo%20Fiesta,%20me%20gustaría%20saber%20más%20sobre%20sus%20diseños." class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="nav-tag" onclick="smoothScroll('hero')">Inicio</div>
+            <div class="nav-tag" onclick="smoothScroll('video-section')">Info</div>
+            <div class="nav-tag" onclick="smoothScroll('catalogo')">Diseños</div>
+            <div class="nav-tag" onclick="openBubbleSection('ubicacion', event)">Ubicación</div>
+            
+            <div class="nav-tag cart-btn" onclick="openBubbleSection('carrito', event)">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-counter">0</span>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- HERO -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center relative px-6 text-center">
+        <a href="personalizador/index.html" id="personalizador-tag" aria-label="Ir al personalizador" class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-24 h-24 md:w-28 md:h-28 rounded-r-full bg-black/30 text-white/90 backdrop-blur-md border border-white/20 shadow-lg hover:scale-102 transition-transform flex items-center justify-center">
+            <div class="text-center leading-tight">
+                <div class="text-[10px] font-bold uppercase">Personalizador</div>
+                <div class="mt-1 text-xs"><i class="fas fa-arrow-right"></i></div>
+            </div>
+        </a>
+        <a href="shopify/index.html" id="shopify-tag" aria-label="Abrir Shopify" class="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-24 h-24 md:w-28 md:h-28 rounded-l-full bg-black/30 text-white/90 backdrop-blur-md border border-white/20 shadow-lg hover:scale-102 transition-transform flex items-center justify-center">
+            <div class="text-center leading-tight">
+                <div class="text-[10px] font-bold uppercase">Shopify</div>
+                <div class="mt-1 text-xs"><i class="fas fa-arrow-left"></i></div>
+            </div>
+        </a>
+        <!-- Logo Container con ID para el efecto scroll -->
+        <div id="logo-container" class="relative z-10 transition-transform duration-75 ease-out will-change-transform">
+            <div class="w-[80vw] h-[80vw] md:w-[600px] md:h-[600px] lg:w-[800px] lg:h-[800px] bg-red-100 rounded-full blur-[80px] md:blur-[120px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 opacity-40"></div>
+            <!-- Logo ajustado para responsive -->
+            <img id="main-logo-img" src="img/logo.png" alt="Logo" class="w-[85vw] md:w-[600px] lg:w-[900px] max-w-full max-h-[65vh] object-contain mx-auto mb-8 drop-shadow-2xl">
+            <h1 class="text-sm md:text-xl lg:text-3xl text-gray-400 font-light tracking-[0.3em] reveal-up uppercase">
+                Arte en cada detalle.
+            </h1>
+        </div>
+    </section>
+ <!-- SECCIÓN EXPERIENCIA -->
+    <section id="experiencia" class="py-24 md:py-32 bg-[rgba(255,236,153,0.3)] backdrop-blur-xl border-y border-white/50 px-6 shadow-sm">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-5xl font-serif italic mb-10 text-gray-800">"No decoramos eventos, diseñamos el escenario de tus momentos más importantes."</h2>
+            <div class="grid grid-cols-3 gap-6 md:gap-20 justify-center">
+                <div class="p-4 rounded-2xl hover:bg-white/30 transition-colors duration-300">
+                    <p class="text-4xl font-serif text-[#d4af37]">15+</p>
+                    <p class="text-[9px] uppercase tracking-widest text-zinc-500 font-bold mt-2">Años de Experticia</p>
+                </div>
+                <div class="p-4 rounded-2xl hover:bg-white/30 transition-colors duration-300">
+                    <p class="text-4xl font-serif text-[#d4af37]">3000+</p>
+                    <p class="text-[9px] uppercase tracking-widest text-zinc-500 font-bold mt-2">Sueños Cumplidos</p>
+                </div>
+                <div class="p-4 rounded-2xl hover:bg-white/30 transition-colors duration-300">
+                    <p class="text-4xl font-serif text-[#d4af37]">1000+</p>
+                    <p class="text-[9px] uppercase tracking-widest text-zinc-500 font-bold mt-2">Diseños</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- NUESTROS SERVICIOS -->
+    <section class="py-20 px-6 bg-[rgba(162,217,255,0.25)] backdrop-blur-xl border-y border-white/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">Experiencias a la Medida</h2>
+                <p class="text-gray-400 font-bold uppercase tracking-widest text-xs">Todo lo que necesitas para tu evento</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Servicio 1 -->
+                <div class="group p-6 md:p-8 rounded-[32px] bg-gray-50 hover:bg-[#FFF5F5] transition-colors duration-500 reveal-up">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#FF6B6B] text-2xl mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Decoración Premium</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Diseños exclusivos con globos, flores y estructuras personalizadas para crear atmósferas únicas.</p>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="group p-6 md:p-8 rounded-[32px] bg-gray-50 hover:bg-[#F0F7FF] transition-colors duration-500 reveal-up" style="transition-delay: 100ms">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#4ECDC4] text-2xl mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Diseño de Espacios</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Ideas de diseños unicos, y amplia gama de selección.</p>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="group p-6 md:p-8 rounded-[32px] bg-gray-50 hover:bg-[#FFFBE6] transition-colors duration-500 reveal-up" style="transition-delay: 200ms">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#FFD166] text-2xl mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mobiliario Temático</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Renta de mobiliario exclusivo acorde a la temática de tu celebración.</p>
+                </div>
+                
+                <!-- Servicio 4 -->
+                <div class="group p-6 md:p-8 rounded-[32px] bg-gray-50 hover:bg-[#F3E5F5] transition-colors duration-500 reveal-up" style="transition-delay: 300ms">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#B39DDB] text-2xl mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Bouquets y Regalos</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Detalles personalizados listos para sorprender en cualquier ocasión especial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- VIDEO SECCIÓN RESPONSIVE -->
+    <section id="video-section" class="py-12 md:py-24 px-4 md:px-8 bg-white/40">
+        <div class="max-w-6xl mx-auto reveal-up">
+            <!-- Contenedor Video -->
+            <div class="rounded-t-[32px] md:rounded-t-[48px] overflow-hidden shadow-2xl aspect-video bg-black relative z-10">
+                <video class="w-full h-full object-cover" autoplay muted loop playsinline controls>
+                    <source src="img/video-promo.mp4" type="video/mp4">
+                </video>
+            </div>
+            <!-- Tarjeta Acrílica Pastel -->
+            <div class="relative z-20 -mt-1 bg-[rgba(255,154,162,0.25)] backdrop-blur-xl border-x border-b border-white/50 rounded-b-[32px] md:rounded-b-[48px] p-6 md:p-8 flex flex-col md:flex-row justify-between items-center shadow-lg gap-4">
+                <div class="text-center md:text-left">
+                    <h3 class="text-xl md:text-3xl font-black text-gray-800 tracking-tighter">MOMENTOS QUE PERDURAN</h3>
+                    <p class="text-gray-600 font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase mt-1 md:mt-2">Diseños inolvdables</p>
+                </div>
+                <div class="mt-0">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="py-12 md:py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-8 md:mb-12 reveal-up">
+                <h2 class="text-4xl md:text-5xl font-serif italic tracking-tight text-gray-800">Diseños</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- Categorías -->
+                <div class="category-card reveal-up" onclick="openBubbleSection('cat-floor-balloon', event)">
+                    <img src="img/modal/floor-balloon/portada.jpg" alt="Floor Balloon">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent p-6 md:p-10 flex flex-col justify-end">
+                        <h3 class="text-white text-xl md:text-2xl font-black">Floor Balloon</h3>
+                        <p class="text-white/60 text-xs md:text-sm">Orgánicos y Modernos</p>
+                    </div>
+                </div>
+                <div class="category-card reveal-up" style="transition-delay: 100ms" onclick="openBubbleSection('cat-bouquet', event)">
+                    <img src="img/modal/bouquet/portada.jpg" alt="Bouquet">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent p-6 md:p-10 flex flex-col justify-end">
+                        <h3 class="text-white text-xl md:text-2xl font-black">Bouquet</h3>
+                        <p class="text-white/60 text-xs md:text-sm">Regalos de Impacto</p>
+                    </div>
+                </div>
+                <div class="category-card reveal-up" style="transition-delay: 200ms" onclick="openBubbleSection('cat-burbuja', event)">
+                    <img src="img/modal/burbuja/portada.jpg" alt="Burbuja">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent p-6 md:p-10 flex flex-col justify-end">
+                        <h3 class="text-white text-xl md:text-2xl font-black">Burbuja</h3>
+                        <p class="text-white/60 text-xs md:text-sm">Personalización Total</p>
+                    </div>
+                </div>
+                <div class="category-card reveal-up" style="transition-delay: 300ms" onclick="openBubbleSection('cat-mampara', event)">
+                    <img src="img/modal/mampara/portada.jpg" alt="Mampara">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent p-6 md:p-10 flex flex-col justify-end">
+                        <h3 class="text-white text-xl md:text-2xl font-black">Mamparas</h3>
+                        <p class="text-white/60 text-xs md:text-sm">Escenarios Mágicos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRUSEL -->
+    <section class="overflow-hidden">
+        <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item1.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item2.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item3.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item4.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+                <!-- Loop -->
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item1.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item2.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item3.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+                <div class="card-square-mini"><div class="img-wrapper-mini"><img src="img/distribuidor/item4.jpeg"><div class="overlay-label-mini">Dist. Aut.</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="py-24 px-6 bg-[rgba(179,157,219,0.25)] backdrop-blur-xl border-y border-white/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">Lo que Dicen Nuestros Clientes</h2>
+                <p class="text-gray-400 font-bold uppercase tracking-widest text-xs">Historias reales de eventos inolvidables</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonio 1 -->
+                <div class="bg-white p-6 md:p-8 rounded-[32px] shadow-lg reveal-up">
+                    <div class="flex text-[#FFD166] text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic leading-relaxed">"Contraté a Grupo Fiesta para los XV años de mi hija y superaron todas mis expectativas. La decoración con globos fue espectacular y el trato súper profesional."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">MR</div>
+                        <div>
+                            <h4 class="font-bold text-sm">María Rodríguez</h4>
+                            <p class="text-xs text-gray-400">Fiesta de XV Años</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bg-white p-6 md:p-8 rounded-[32px] shadow-lg reveal-up" style="transition-delay: 100ms">
+                    <div class="flex text-[#FFD166] text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic leading-relaxed">"Increíble atención al detalle. Transformaron nuestro salón de eventos corporativo en un espacio mágico. Definitivamente los volveremos a contratar."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">CL</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Carlos López</h4>
+                            <p class="text-xs text-gray-400">Evento Corporativo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="bg-white p-6 md:p-8 rounded-[32px] shadow-lg reveal-up" style="transition-delay: 200ms">
+                    <div class="flex text-[#FFD166] text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic leading-relaxed">"Me encantó el bouquet que pedí para mi aniversario. Llegó a tiempo y estaba hermoso. Gracias por ser cómplices de momentos tan especiales."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">AG</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Ana García</h4>
+                            <p class="text-xs text-gray-400">Regalo de Aniversario</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (Preguntas Frecuentes) -->
+    <section class="py-24 px-6 bg-[rgba(255,154,162,0.2)] backdrop-blur-xl border-y border-white/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">Preguntas Frecuentes</h2>
+                <p class="text-gray-400 font-bold uppercase tracking-widest text-xs">Resolvemos tus dudas antes de celebrar</p>
+            </div>
+
+            <div class="space-y-4 reveal-up">
+                <!-- Pregunta 1 -->
+                <details class="group bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300 open:bg-white open:shadow-lg open:ring-1 open:ring-black/5">
+                    <summary class="flex justify-between items-center cursor-pointer p-5 md:p-6 font-bold text-lg list-none">
+                        <span>¿Con cuánto tiempo de anticipación debo reservar?</span>
+                        <span class="transition-transform group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        Recomendamos reservar con al menos 2 semanas de anticipación para eventos pequeños y 1 mes para eventos grandes (bodas, XV años), para asegurar disponibilidad de fecha y materiales especiales.
+                    </div>
+                </details>
+
+                <!-- Pregunta 2 -->
+                <details class="group bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300 open:bg-white open:shadow-lg open:ring-1 open:ring-black/5">
+                    <summary class="flex justify-between items-center cursor-pointer p-5 md:p-6 font-bold text-lg list-none">
+                        <span>¿Realizan montajes fuera de Villahermosa?</span>
+                        <span class="transition-transform group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        Sí, cubrimos eventos en todo el estado de Tabasco y zonas aledañas. Para servicios foráneos se aplica un cargo extra por viáticos y traslado. Contáctanos para una cotización personalizada.
+                    </div>
+                </details>
+
+                <!-- Pregunta 3 -->
+                <details class="group bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300 open:bg-white open:shadow-lg open:ring-1 open:ring-black/5">
+                    <summary class="flex justify-between items-center cursor-pointer p-5 md:p-6 font-bold text-lg list:none">
+                        <span>¿Qué métodos de pago aceptan?</span>
+                        <span class="transition-transform group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        Aceptamos efectivo, transferencias bancarias y pagos con tarjeta de crédito/débito. Para reservar la fecha se requiere un anticipo del 50%.
+                    </div>
+                </details>
+
+                <!-- Pregunta 4 -->
+                <details class="group bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300 open:bg-white open:shadow-lg open:ring-1 open:ring-black/5">
+                    <summary class="flex justify-between items-center cursor-pointer p-5 md:p-6 font-bold text-lg list-none">
+                        <span>¿Pueden personalizar los colores de los diseños?</span>
+                        <span class="transition-transform group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        ¡Absolutamente! Todos nuestros diseños son 100% personalizables. Adaptamos la paleta de colores, temática y estilo para que coincida perfectamente con tu visión del evento.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+            <div class="promo-card">
+                <img src="img/salon-super-fiesta.jpg" class="w-full h-32 md:h-48 object-cover rounded-2xl mb-6 shadow-md" alt="Salón">
+                <h3 class="text-xl md:text-3xl font-black mb-3">Salón Super Fiesta®</h3>
+                <p class="mb-8 text-base opacity-90">Reserva el mejor lugar para tu celebración.</p>
+                <button class="bg-white text-pink-400 py-4 px-8 rounded-2xl font-bold uppercase text-sm w-full shadow-xl hover:bg-gray-50 transition-colors tracking-widest">
+                    Ver Ubicación
+                </button>
+            </div>
+            <div class="flex flex-col justify-between py-4">
+                <div class="flex flex-col gap-10">
+                    <div>
+                        <h2 class="text-3xl md:text-5xl font-black mb-6 text-gray-800">Grupo Fiesta.</h2>
+                        <p class="text-gray-500 text-base leading-relaxed max-w-md">
+                            Especialistas en decoración premium. Transformamos espacios comunes en experiencias extraordinarias, cuidando cada detalle para que tu evento sea inolvidable.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-xs uppercase text-gray-400 mb-6 tracking-widest">Navegación</h4>
+                            <ul class="space-y-4 font-medium text-gray-600">
+                                <li><a href="#hero" class="hover:text-pink-500 transition-colors">Inicio</a></li>
+                                <li><a href="#catalogo" class="hover:text-pink-500 transition-colors">Catálogo de Diseños</a></li>
+                                <li><a href="#video-section" class="hover:text-pink-500 transition-colors">Nuestra Historia</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs uppercase text-gray-400 mb-6 tracking-widest">Síguenos</h4>
+                            <ul class="space-y-4 font-medium text-gray-600">
+                                <li><a href="https://www.instagram.com/grupo_fiesta_vhsa_ta/?hl=es-la" class="hover:text-pink-500 transition-colors flex items-center gap-2"><i class="fab fa-instagram"></i> Instagram</a></li>
+                                <li><a href="https://www.tiktok.com/@grupo.fiesta.vhsa" class="hover:text-pink-500 transition-colors flex items-center gap-2"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                                <li><a href="https://www.facebook.com/bysuperfiestavhsa/?locale=es_LA" class="hover:text-pink-500 transition-colors flex items-center gap-2"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-400 font-bold uppercase tracking-widest gap-2">
+                    <span>© 2026 GRUPO FIESTA®</span>
+                    <span>By O.NEXO DIGITAL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- MANEJO DE INTRO ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('intro-loader');
+            const menu = document.getElementById('mainMenu');
+            
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                menu.classList.add('visible');
+            }, 3200); 
+        });
+
+        // --- SMART NAVBAR SCROLL (EFECTO DE OCULTAR/MOSTRAR) ---
+        let lastScrollTop = 0;
+        const menuContainer = document.getElementById('mainMenu');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Si estamos en el tope absoluto, siempre mostrar
+            if (scrollTop < 50) {
+                menuContainer.classList.add('visible');
+            } 
+            // Si bajamos, ocultar. Si subimos, mostrar.
+            else if (scrollTop > lastScrollTop) {
+                // Scroll Down
+                menuContainer.classList.remove('visible');
+            } else {
+                // Scroll Up
+                menuContainer.classList.add('visible');
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        }, { passive: true });
+
+        // --- EFECTO SCROLL LOGO (Parallax y Fade) ---
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const logoContainer = document.getElementById('logo-container');
+            
+            if (scrollY < 600) { // Solo ejecutar si estamos cerca del top
+                // Efecto: Se mueve a la mitad de velocidad (parallax) y se desvanece
+                // Además se escala ligeramente hacia abajo para dar efecto de alejamiento
+                const opacity = 1 - (scrollY / 400);
+                const scale = 1 - (scrollY / 1000);
+                const translateY = scrollY * 0.5;
+
+                logoContainer.style.transform = `translateY(${translateY}px) scale(${scale})`;
+                logoContainer.style.opacity = opacity > 0 ? opacity : 0;
+            }
+        });
+
+        // --- CANVAS BACKGROUND (GLOBOS SÓLIDOS) ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let balloons = [];
+        
+        const solidColors = [
+            'rgba(255, 107, 107, 0.4)', 'rgba(78, 205, 196, 0.4)', 'rgba(255, 230, 109, 0.4)', 
+            'rgba(162, 155, 254, 0.4)', 'rgba(250, 177, 160, 0.4)', 'rgba(129, 236, 236, 0.4)' 
+        ];
+
+        class Balloon {
+            constructor() { this.init(true); }
+            init(randomY = false) {
+                this.radius = Math.random() * 50 + 15;
+                this.x = Math.random() * canvas.width;
+                this.y = randomY ? Math.random() * canvas.height : canvas.height + 200;
+                this.speed = Math.random() * 0.4 + 0.15;
+                this.color = solidColors[Math.floor(Math.random() * solidColors.length)];
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.015;
+            }
+            update() {
+                this.y -= this.speed;
+                this.wobble += this.wobbleSpeed;
+                this.x += Math.sin(this.wobble) * 0.4;
+                if (this.y < -200) this.init();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.ellipse(this.x, this.y, this.radius, this.radius * 1.25, 0, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                
+                ctx.beginPath();
+                ctx.ellipse(this.x - this.radius * 0.3, this.y - this.radius * 0.4, this.radius * 0.15, this.radius * 0.2, Math.PI / 4, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.fill();
+            }
+        }
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            balloons = Array.from({length: 30}, () => new Balloon());
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            balloons.forEach(b => { b.update(); b.draw(); });
+            requestAnimationFrame(animate);
+        }
+        initCanvas(); animate();
+        window.onresize = initCanvas;
+
+        // --- SISTEMA DE CARRITO, UBICACIÓN Y GALERÍA ---
+        let cart = [];
+        const cartCounter = document.getElementById('cart-counter');
+
+        function addToCart(title, img) {
+            cart.push({ title, img });
+            cartCounter.innerText = cart.length;
+            // Animación simple de feedback en el botón
+            const btn = document.getElementById('btn-add-cart-action');
+            const originalText = btn.innerText;
+            btn.innerText = "¡Agregado!";
+            btn.classList.add('bg-green-500', 'text-white');
+            
+            setTimeout(() => {
+                closeProductModal();
+                // Restaurar botón después de cerrar
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('bg-green-500', 'text-white');
+                }, 500);
+            }, 800);
+        }
+
+        function sendCartToWhatsapp() {
+            if (cart.length === 0) return;
+            
+            let message = "Hola Grupo Fiesta, me interesa cotizar lo siguiente:%0A";
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.title}%0A`;
+            });
+            message += "%0A¿Me podrían dar más información?";
+            
+            window.open(`https://wa.me/9932185503?text=${message}`, '_blank');
+        }
+
+        // Configurar el botón del modal para añadir al carrito
+        document.getElementById('btn-add-cart-action').onclick = function() {
+            const title = document.getElementById('modal-title').innerText;
+            const img = document.getElementById('modal-img').src;
+            addToCart(title, img);
+        };
+
+        function openBubbleSection(id, event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const bubble = document.getElementById('bubble');
+            const overlay = document.getElementById('overlay-content');
+            
+            bubble.style.left = `${rect.left + rect.width / 2}px`;
+            bubble.style.top = `${rect.top + rect.height / 2}px`;
+            bubble.classList.add('active');
+
+            setTimeout(() => {
+                if (id.startsWith('cat-')) {
+                    generateGallery(id.replace('cat-', ''));
+                } else if (id === 'carrito') {
+                    renderCart();
+                } else if (id === 'ubicacion') {
+                    renderLocations();
+                }
+                overlay.classList.add('visible');
+                document.body.style.overflow = 'hidden';
+            }, 400);
+        }
+
+        function generateGallery(folder) {
+            const area = document.getElementById('inner-content-area');
+            const prefix = folder.split('-')[0];
+            const title = folder.replace('-', ' ').toUpperCase();
+
+            let html = `
+                <div class="mb-8 md:mb-12 text-center">
+                    <h2 class="text-3xl md:text-5xl font-black mb-4 uppercase tracking-tighter">${title}</h2>
+                    <p class="text-gray-400 text-sm md:text-base">Arte decorativo exclusivo para tu evento</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            `;
+
+            for (let i = 1; i <= 12; i++) {
+                const imgPath = `img/modal/${folder}/${prefix}${i}.jpg`;
+                html += `
+                    <div class="aspect-[3/4] bg-gray-100 rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-2 transition-transform shadow-lg relative"
+                         onclick="showProduct('${imgPath}', '${title} #${i}')">
+                        <img src="${imgPath}" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none'">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="bg-white text-black px-4 py-2 md:px-6 md:py-2 rounded-full font-bold text-[10px] md:text-xs">VER MÁS</span>
+                        </div>
+                    </div>
+                `;
+            }
+            area.innerHTML = html + `</div>`;
+        }
+
+        function renderCart() {
+            const area = document.getElementById('inner-content-area');
+            if (cart.length === 0) {
+                area.innerHTML = `<div class="text-center py-20"><h2 class="text-2xl md:text-4xl font-black mb-4">Tu carrito está vacío</h2><p class="text-gray-500">Explora nuestras categorías para añadir diseños.</p></div>`;
+                return;
+            }
+            let html = `<h2 class="text-3xl md:text-4xl font-black mb-8 md:mb-10 text-center">Tu Selección</h2><div class="space-y-4 max-w-3xl mx-auto">`;
+            cart.forEach((item, idx) => {
+                html += `
+                    <div class="flex items-center gap-4 md:gap-6 bg-white p-4 rounded-3xl shadow-sm border border-gray-100">
+                        <img src="${item.img}" class="w-16 h-16 md:w-20 md:h-20 object-cover rounded-xl bg-gray-200">
+                        <div class="flex-grow">
+                            <h3 class="font-bold text-sm md:text-base">${item.title}</h3>
+                            <p class="text-[10px] md:text-xs text-gray-400">Instalación Premium Incluida</p>
+                        </div>
+                        <button onclick="cart.splice(${idx}, 1); renderCart(); cartCounter.innerText=cart.length;" class="text-red-400 p-3 md:p-4 hover:bg-red-50 rounded-full transition-colors"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+            // Nuevo botón con la función de WhatsApp
+            area.innerHTML = html + `</div>
+                <div class="max-w-3xl mx-auto mt-10">
+                    <button onclick="sendCartToWhatsapp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-4 md:py-5 rounded-3xl font-bold text-lg md:text-xl shadow-2xl transition-all flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-2xl"></i> ENVIAR PEDIDO POR WHATSAPP
+                    </button>
+                    <p class="text-center text-xs text-gray-400 mt-4 uppercase tracking-widest">Se abrirá WhatsApp con tu lista</p>
+                </div>`;
+        }
+
+        function renderLocations() {
+            const area = document.getElementById('inner-content-area');
+            const mapHtml = `
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-black mb-4 uppercase tracking-tighter">Nuestras Ubicaciones</h2>
+                    <p class="text-gray-400 text-sm md:text-base">Visítanos para planear tu próximo evento</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+                    <!-- Ubicación 1: Matriz -->
+                    <div class="bg-white rounded-[32px] shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500 border border-gray-100">
+                        <div class="h-48 bg-gray-100 relative overflow-hidden">
+                            <!-- Mapa Estático / Placeholder Visual -->
+                            <div class="absolute inset-0 bg-[#e5e7eb] flex items-center justify-center">
+                                <i class="fas fa-map-marked-alt text-6xl text-gray-300"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 text-white">
+                                <span class="bg-[#FF6B6B] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-2 inline-block">Sede Principal</span>
+                                <h3 class="text-2xl font-black">Matriz Centro</h3>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-start gap-4 mb-6">
+                                <div class="bg-red-50 p-3 rounded-full text-[#FF6B6B] shrink-0">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Dirección</h4>
+                                    <p class="text-gray-500 text-sm leading-relaxed">Av. Constitución 1010, Centro.<br>Villahermosa, Tabasco.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 mb-8">
+                                <div class="bg-blue-50 p-3 rounded-full text-blue-400 shrink-0">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Horario de Atención</h4>
+                                    <p class="text-gray-500 text-sm">Lun - Vie: 9:00 AM - 6:00 PM<br>Sáb - Dom: 9:00 AM - 3:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="https://goo.gl/maps/tuEnlaceMatriz" target="_blank" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-center text-xs uppercase tracking-widest hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+                                    <i class="fas fa-location-arrow"></i> Ir con Google Maps
+                                </a>
+                                <a href="tel:+529931234567" class="bg-gray-100 text-gray-800 py-4 px-6 rounded-xl font-bold hover:bg-gray-200 transition-colors">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ubicación 2: Atasta -->
+                    <div class="bg-white rounded-[32px] shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500 border border-gray-100">
+                        <div class="h-48 bg-gray-100 relative overflow-hidden">
+                             <!-- Mapa Estático / Placeholder Visual -->
+                            <div class="absolute inset-0 bg-[#e5e7eb] flex items-center justify-center">
+                                <i class="fas fa-store text-6xl text-gray-300"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 text-white">
+                                <span class="bg-[#4ECDC4] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-2 inline-block">Sucursal</span>
+                                <h3 class="text-2xl font-black">Sucursal Atasta</h3>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-start gap-4 mb-6">
+                                <div class="bg-red-50 p-3 rounded-full text-[#FF6B6B] shrink-0">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Dirección</h4>
+                                    <p class="text-gray-500 text-sm leading-relaxed">Av. Gregorio Méndez Magaña 2534.<br>Atasta de Serra.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 mb-8">
+                                <div class="bg-blue-50 p-3 rounded-full text-blue-400 shrink-0">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Horario de Atención</h4>
+                                    <p class="text-gray-500 text-sm">Lun - Sáb: 9:00 AM - 8:00 PM<br>Domingo: Cerrado</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="https://goo.gl/maps/tuEnlaceAtasta" target="_blank" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-center text-xs uppercase tracking-widest hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+                                    <i class="fas fa-location-arrow"></i> Ir con Google Maps
+                                </a>
+                                <a href="tel:+529931234567" class="bg-gray-100 text-gray-800 py-4 px-6 rounded-xl font-bold hover:bg-gray-200 transition-colors">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            area.innerHTML = mapHtml;
+        }
+
+        function showProduct(img, title) {
+            const modal = document.getElementById('product-modal');
+            const card = document.getElementById('product-card');
+            document.getElementById('modal-img').src = img;
+            document.getElementById('modal-title').innerText = title;
+            modal.classList.add('active');
+            setTimeout(() => {
+                card.classList.replace('opacity-0', 'opacity-100');
+                card.classList.replace('scale-90', 'scale-100');
+            }, 10);
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            const card = document.getElementById('product-card');
+            card.classList.replace('scale-100', 'scale-90');
+            card.classList.replace('opacity-100', 'opacity-0');
+            setTimeout(() => modal.classList.remove('active'), 400);
+        }
+
+        function closeOverlay() {
+            document.getElementById('overlay-content').classList.remove('visible');
+            setTimeout(() => {
+                document.getElementById('bubble').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }, 500);
+        }
+
+        function smoothScroll(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+        
+        const heroEl = document.getElementById('hero');
+        let startX = 0;
+        let startY = 0;
+        heroEl.addEventListener('touchstart', function(e) {
+            const t = e.changedTouches[0];
+            startX = t.clientX;
+            startY = t.clientY;
+        }, { passive: true });
+        heroEl.addEventListener('touchend', function(e) {
+            const t = e.changedTouches[0];
+            const dx = t.clientX - startX;
+            const dy = Math.abs(t.clientY - startY);
+            if (dx > 60 && dy < 40) {
+                window.location.href = 'personalizador/index.html';
+            } else if (dx < -60 && dy < 40) {
+                window.location.href = 'shopify/index.html';
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>

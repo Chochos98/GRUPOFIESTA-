@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRUPO FIESTA SHOPIFY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --primary: #000000;
+            --accent: #FF3366;
+            --soft-bg: #F8F8F8;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--primary);
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #000; border-radius: 10px; }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #FFE4E6, transparent),
+                        radial-gradient(circle at bottom left, #E0F2FE, transparent);
+        }
+
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-pill {
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .category-pill:hover {
+            background: black;
+            color: white;
+        }
+
+        /* Hover reveal effect */
+        .reveal-info {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        .product-card:hover .reveal-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes subtle-zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        .zoom-hover:hover img {
+            animation: subtle-zoom 10s infinite alternate;
+        }
+        .text-shadow-strong { text-shadow: 0 8px 32px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.45); }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- BARRA LATERAL DE NAVEGACIÓN RÁPIDA (Solo Desktop) -->
+    <aside class="fixed left-0 top-0 h-full w-20 hidden lg:flex flex-col items-center justify-between py-10 bg-white border-r border-gray-100 z-50">
+        <div class="space-y-8 flex flex-col items-center">
+            <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-black">GF</div>
+            <nav class="flex flex-col space-y-6">
+                <button class="text-gray-400 hover:text-black transition-colors" title="Inicio"><i data-lucide="home"></i></button>
+                <button class="text-gray-400 hover:text-black transition-colors" title="Colecciones"><i data-lucide="layers"></i></button>
+                <button class="text-gray-400 hover:text-black transition-colors" title="Eventos"><i data-lucide="calendar"></i></button>
+                <button class="text-gray-400 hover:text-black transition-colors" title="Inspiración"><i data-lucide="heart"></i></button>
+            </nav>
+        </div>
+        <button class="text-gray-400 hover:text-black"><i data-lucide="settings"></i></button>
+    </aside>
+
+    <!-- HEADER PRINCIPAL -->
+    <header class="glass-nav sticky top-0 z-40 lg:ml-20">
+        <div class="max-w-screen-2xl mx-auto px-8 h-24 flex items-center justify-between">
+            <h1 class="text-2xl font-black tracking-widest uppercase serif">GRUPO<span class="text-rose-500">-</span>FIESTA®</h1>
+            
+            <div class="hidden md:flex items-center space-x-12 font-medium text-sm tracking-widest uppercase">
+                <a href="#" class="hover:text-rose-500 transition-colors">Catálogo</a>
+                <a href="#" class="hover:text-rose-500 transition-colors">Sets</a>
+                <a href="#" class="hover:text-rose-500 transition-colors">Servicios</a>
+                <a href="#" class="hover:text-rose-500 transition-colors">Journal</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button class="hover:scale-110 transition-transform"><i data-lucide="search" class="w-5 h-5"></i></button>
+                <button onclick="toggleCart()" class="relative hover:scale-110 transition-transform">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="absolute -top-2 -right-2 bg-black text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button class="md:hidden"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="lg:ml-20">
+        <!-- HERO MINIMALISTA -->
+        <section class="relative h-[85vh] flex items-center px-4 sm:px-8 lg:px-20 overflow-hidden">
+            <video src="asset/video-hero.mp4" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <div class="max-w-4xl relative z-10">
+                <div class="relative inline-block">
+                    <div class="absolute -inset-3 sm:-inset-6 bg-black/45 rounded-[1.5rem] sm:rounded-[2rem] backdrop-blur-sm pointer-events-none"></div>
+                    <div class="relative">
+                        <span class="text-xs font-black tracking-[0.4em] uppercase text-rose-500 mb-6 block">Edición Limitada 2026</span>
+                        <h2 class="text-white text-4xl sm:text-6xl lg:text-[10rem] leading-tight lg:leading-none font-black mb-6 lg:mb-8 text-shadow-strong">TIENDA<br> online<span class="text-rose-500">.</span></h2>
+                        <p class="text-base sm:text-xl text-white/80 max-w-lg font-light leading-relaxed mb-8 lg:mb-12">
+                            ¡Menos estrés, más fiesta! Todo lo que necesitas en un solo lugar, realiza tu pedido y mandanos tu lista por whatsapp. .
+                        </p>
+                        <div class="flex items-center space-x-8">
+                            <button class="bg-black text-white px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold hover:bg-rose-500 transition-all duration-500 shadow-2xl text-sm sm:text-base">Explorar Colección</button>
+                            <button class="group flex items-center space-x-3 font-bold">
+                                <span class="border-b-2 border-white group-hover:text-rose-500 group-hover:border-rose-500 transition-all">Ver Video</span>
+                                <i data-lucide="play-circle" class="w-5 sm:w-6 h-5 sm:h-6 text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </section>
+
+        <!-- NAVEGACIÓN POR CATEGORÍAS (SCROLL HORIZONTAL) -->
+        <section class="py-12 border-b border-gray-100 bg-white">
+            <div class="px-8 lg:px-20 overflow-x-auto no-scrollbar">
+                <div class="flex space-x-4">
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-bold bg-black text-white">Todo</button>
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-medium">Bautizos</button>
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-medium">Bodas de Oro</button>
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-medium">Baby Showers</button>
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-medium">Aniversarios</button>
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-medium">Graduaciones</button>
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-medium">Coorporativos</button>
+                    <button class="category-pill px-8 py-3 rounded-full border border-gray-200 font-medium">Cumpleaños</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRILLA DE PRODUCTOS PREMIUM -->
+        <section class="py-24 px-8 lg:px-20">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <div>
+                    <h3 class="text-4xl font-bold serif mb-2">Piezas Destacadas</h3>
+                    <p class="text-gray-400 font-light italic">La mayor colección de artículos para fiesta está a un clic de distancia.</p>
+                </div>
+                <div class="flex items-center space-x-4 text-xs font-bold tracking-widest uppercase">
+                    <span class="text-gray-400">Ordenar por:</span>
+                    <button class="flex items-center space-x-2">Relevancia <i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
+                <!-- Producto 1 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden rounded-3xl bg-gray-200 mb-6 zoom-hover">
+                        <img src="" class="w-full h-full object-cover transition-all duration-700">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="addToCart()" class="bg-white text-black px-6 py-3 rounded-full font-bold text-sm">Añadir al Carrito</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1 uppercase tracking-tight">VELAS FIESTITAS</h4>
+                            <p class="text-gray-400 text-sm">VELITAS DE PERSONAJES</p>
+                        </div>
+                        <span class="font-black">$125.00</span>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden rounded-3xl bg-gray-200 mb-6 zoom-hover">
+                        <img src="" class="w-full h-full object-cover transition-all duration-700">
+                        <div class="absolute top-6 left-6 bg-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">XXXXXX</div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1 uppercase tracking-tight">SET PLASTICOS</h4>
+                            <p class="text-gray-400 text-sm">PLATOS, VASOS, CUCHARAS....</p>
+                        </div>
+                        <span class="font-black">$340.00</span>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden rounded-3xl bg-gray-200 mb-6 zoom-hover">
+                        <img src="" class="w-full h-full object-cover transition-all duration-700">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1 uppercase tracking-tight">Set NEON</h4>
+                            <p class="text-gray-400 text-sm">PAQUETE DE ARITUCLOS NEON</p>
+                        </div>
+                        <span class="font-black">$210.00</span>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden rounded-3xl bg-gray-200 mb-6 zoom-hover">
+                        <img src="" class="w-full h-full object-cover transition-all duration-700">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1 uppercase tracking-tight">FOMY</h4>
+                            <p class="text-gray-400 text-sm">PERSONAJES</p>
+                        </div>
+                        <span class="font-black">$85.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE EXPERIENCIA (EDITORIAL) -->
+        <section class="bg-black text-white py-32 px-8 lg:px-20 overflow-hidden relative">
+            <div class="max-w-screen-2xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
+                <div class="relative">
+                    <div class="border border-white/20 p-4 rounded-[4rem]">
+                        <img src="asset/filosofia.png" class="rounded-[3rem] grayscale hover:grayscale-0 transition-all duration-1000">
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-5xl lg:text-7xl font-bold serif italic mb-8">Nuestra Filosofía.</h3>
+                    <p class="text-xl font-light text-gray-400 mb-12 leading-relaxed">
+                        Creemos que la belleza reside en los detalles. No solo vendemos decoraciones, diseñamos atmósferas que se quedan grabadas en la memoria. Cada pieza de nuestra colección ha sido probada para garantizar la máxima sofisticación.
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-center space-x-4 border-b border-white/10 pb-4">
+                            <span class="text-rose-500 font-bold">01</span>
+                            <span class="font-bold tracking-widest uppercase text-sm">Materiales Sostenibles</span>
+                        </li>
+                        <li class="flex items-center space-x-4 border-b border-white/10 pb-4">
+                            <span class="text-rose-500 font-bold">02</span>
+                            <span class="font-bold tracking-widest uppercase text-sm">Diseño Modernos</span>
+                        </li>
+                        <li class="flex items-center space-x-4 border-b border-white/10 pb-4">
+                            <span class="text-rose-500 font-bold">03</span>
+                            <span class="font-bold tracking-widest uppercase text-sm">Gran Gama de PRODUCTOS</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE SERVICIOS -->
+        <section class="py-32 px-8 lg:px-20 bg-white">
+            <div class="max-w-7xl mx-auto text-center mb-20">
+                <h3 class="text-4xl font-bold serif mb-4">¿Necesitas Ayuda Experta?</h3>
+                <p class="text-gray-500 font-light">Llevamos tu evento al siguiente nivel con nuestros planes personalizados</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <div class="p-12 border border-gray-100 rounded-[3rem] hover:border-black transition-colors text-center">
+                    <div class="mb-6 flex justify-center text-rose-500"><i data-lucide="pen-tool" class="w-12 h-12"></i></div>
+                    <h4 class="text-xl font-bold mb-4 uppercase tracking-tighter">Diseño a Medida</h4>
+                    <p class="text-gray-400 font-light mb-8 text-sm">Creamos un concepto visual único basado en tu historia y espacio.</p>
+                    <a href="#" class="text-xs font-black border-b-2 border-black pb-1 hover:text-rose-500 hover:border-rose-500 transition-all">SABER MÁS</a>
+                </div>
+                <div class="p-12 bg-gray-50 rounded-[3rem] text-center transform scale-105 border-2 border-black">
+                    <div class="mb-6 flex justify-center text-black"><i data-lucide="truck" class="w-12 h-12"></i></div>
+                    <h4 class="text-xl font-bold mb-4 uppercase tracking-tighter">Montaje Express</h4>
+                    <p class="text-gray-600 font-light mb-8 text-sm">Olvídate del estrés. Nosotros montamos y desmontamos todo por ti.</p>
+                    <a href="#" class="text-xs font-black border-b-2 border-black pb-1">SOLICITAR COTIZACIÓN</a>
+                </div>
+                <div class="p-12 border border-gray-100 rounded-[3rem] hover:border-black transition-colors text-center">
+                    <div class="mb-6 flex justify-center text-rose-500"><i data-lucide="package" class="w-12 h-12"></i></div>
+                    <h4 class="text-xl font-bold mb-4 uppercase tracking-tighter">Party-in-a-box</h4>
+                    <p class="text-gray-400 font-light mb-8 text-sm">Recibe todo lo necesario en tu puerta, listo para desempacar.</p>
+                    <a href="#" class="text-xs font-black border-b-2 border-black pb-1 hover:text-rose-500 hover:border-rose-500 transition-all">VER KITS</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER ELEGANTE -->
+        <footer class="bg-white py-20 px-8 lg:px-20 border-t border-gray-100">
+            <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 border-b border-gray-100 pb-20">
+                <div class="max-w-sm">
+                    <h2 class="text-3xl font-bold serif mb-8 uppercase tracking-tighter">GRUPO<span class="text-rose-500">.</span>FIESTA®</h2>
+                    <p class="text-gray-400 font-light leading-relaxed mb-8">
+                        La primera boutique digital dedicada exclusivamente al arte de celebrar. Inspiración y calidad en cada rincón.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-300 hover:text-black transition-colors"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-black transition-colors"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-black transition-colors"><i data-lucide="pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-16">
+                    <div>
+                        <h5 class="font-bold text-xs uppercase tracking-widest mb-8">Comprar</h5>
+                        <ul class="space-y-4 text-sm text-gray-500 font-light">
+                            <li><a href="#" class="hover:text-black">Nuevos</a></li>
+                            <li><a href="#" class="hover:text-black">Best Sellers</a></li>
+                            <li><a href="#" class="hover:text-black">Ofertas</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-xs uppercase tracking-widest mb-8">Empresa</h5>
+                        <ul class="space-y-4 text-sm text-gray-500 font-light">
+                            <li><a href="#" class="hover:text-black">Nosotros</a></li>
+                            <li><a href="#" class="hover:text-black">Journal</a></li>
+                            <li><a href="#" class="hover:text-black">Sostenibilidad</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-xs uppercase tracking-widest mb-8">Ayuda</h5>
+                        <ul class="space-y-4 text-sm text-gray-500 font-light">
+                            <li><a href="#" class="hover:text-black">Envío</a></li>
+                            <li><a href="#" class="hover:text-black">Contacto</a></li>
+                            <li><a href="#" class="hover:text-black">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold text-gray-300 tracking-[0.3em] uppercase">
+                <p>&copy; GRUPO FIESTA®. ALL RIGHTS RESERVED. BY. O.NEXO DIGITAL.</p>
+                <div class="flex space-x-8">
+                    <a href="#" class="hover:text-black">Privacy Policy</a>
+                    <a href="#" class="hover:text-black">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- SHOPPING DRAWER (GLASS EFFECT) -->
+    <div id="cart-drawer" class="fixed inset-0 z-[100] pointer-events-none">
+        <div id="cart-overlay" onclick="toggleCart()" class="absolute inset-0 bg-black/5 opacity-0 transition-opacity duration-500 pointer-events-auto"></div>
+        <div id="cart-content" class="absolute top-0 right-0 h-full w-full md:w-[450px] bg-white translate-x-full transition-transform duration-700 pointer-events-auto flex flex-col">
+            <div class="p-10 flex justify-between items-center border-b border-gray-100">
+                <h2 class="text-2xl font-bold serif italic">Your Selection</h2>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-black transition-colors"><i data-lucide="x"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-10 flex flex-col items-center justify-center">
+                <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center text-gray-300 mb-6">
+                    <i data-lucide="shopping-bag" class="w-10 h-10"></i>
+                </div>
+                <p class="text-sm font-bold tracking-widest text-gray-300 uppercase">Aún no has elegido nada</p>
+                <button onclick="toggleCart()" class="mt-8 text-xs font-black border-b-2 border-black pb-1 hover:text-rose-500 hover:border-rose-500 transition-all">VOLVER A LA TIENDA</button>
+            </div>
+            <div class="p-10 border-t border-gray-100 bg-gray-50">
+                <div class="flex justify-between items-center mb-8">
+                    <span class="text-gray-400 uppercase text-xs font-bold tracking-widest">Subtotal</span>
+                    <span class="text-xl font-bold">$0.00</span>
+                </div>
+                <button class="w-full bg-black text-white py-5 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-rose-500 transition-all duration-500">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-content');
+            const overlay = document.getElementById('cart-overlay');
+            const drawerParent = document.getElementById('cart-drawer');
+
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+                drawerParent.classList.remove('pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                overlay.classList.remove('opacity-100');
+                drawerParent.classList.add('pointer-events-none');
+            }
+        }
+
+        // Simulación básica de añadir al carrito
+        function addToCart() {
+            const count = document.querySelector('header span');
+            let current = parseInt(count.innerText);
+            count.innerText = current + 1;
+            
+            // Animación de feedback
+            count.classList.add('scale-150', 'bg-rose-500');
+            setTimeout(() => {
+                count.classList.remove('scale-150', 'bg-rose-500');
+            }, 300);
+        }
+
+        // Scroll listener para efectos en el Nav
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.querySelector('div').classList.replace('h-24', 'h-16');
+            } else {
+                header.classList.remove('py-2');
+                header.querySelector('div').classList.replace('h-16', 'h-24');
+            }
+        });
+    </script>
+</body>
+</html>

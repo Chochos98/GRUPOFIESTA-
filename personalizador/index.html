@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecoPro - Personalizador Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;900&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #0f172a;
+            color: white;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* FONDO ANIMADO */
+        #bg-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            overflow: hidden;
+        }
+
+        .bg-balloon {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(1px);
+            animation: float-up linear infinite;
+        }
+
+        @keyframes float-up {
+            from { transform: translateY(110vh) rotate(0deg); }
+            to { transform: translateY(-20vh) rotate(360deg); }
+        }
+
+        /* EFECTO ACRÍLICO / GLASSMORPHISM */
+        .glass-menu {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .option-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+        }
+
+        /* CONTROLES */
+        .char-btn {
+            width: 100%; aspect-ratio: 1/1;
+            display: flex; align-items: center; justify-content: center;
+            background: #f1f5f9; border: 1px solid #e2e8f0;
+            border-radius: 8px; font-weight: 800; font-size: 0.75rem;
+            color: #475569; transition: all 0.2s;
+        }
+        .char-btn.active { background: #ec4899; color: white; border-color: #db2777; transform: scale(1.05); }
+        
+        .type-btn {
+            padding: 8px; border-radius: 10px; background: white; border: 2px solid #e2e8f0;
+            font-size: 11px; font-weight: 800; color: #64748b; cursor: pointer; text-align: center;
+        }
+        .type-btn.active { border-color: #ec4899; color: #ec4899; background: #fdf2f8; }
+
+        .hidden-view { display: none !important; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); border-radius: 10px; }
+
+        /* AJUSTES RESPONSIVOS ADICIONALES */
+        @media (max-width: 768px) {
+            .category-sec h2 { font-size: 1.875rem; line-height: 2.25rem; }
+            .preview-container { height: 40vh; max-height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-container"></div>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="main-menu" class="min-h-screen flex flex-col items-center justify-center p-4 md:p-6 relative">
+        <div class="text-center mb-10 md:mb-12">
+            <h1 class="text-5xl md:text-9xl font-black italic tracking-tighter">DECO<span class="text-pink-500">RA</span></h1>
+            <p class="text-slate-400 font-bold uppercase tracking-[0.3em] md:tracking-[0.5em] text-[9px] md:text-xs mt-3">Personalizador</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 w-full max-w-6xl">
+            <div onclick="openEditor('floor')" class="option-card glass-menu p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] cursor-pointer text-center group">
+                <div class="h-24 md:h-32 flex flex-col items-center justify-end mb-4 md:mb-6">
+                    <div class="text-4xl mb-2 animate-bounce">?</div>
+                    <div class="flex gap-1">
+                        <div class="w-4 h-4 md:w-5 md:h-5 bg-pink-500 rounded-full"></div>
+                        <div class="w-4 h-4 md:w-5 md:h-5 bg-blue-500 rounded-full"></div>
+                        <div class="w-4 h-4 md:w-5 md:h-5 bg-yellow-500 rounded-full"></div>
+                    </div>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black uppercase tracking-tight">Floor Balloons</h3>
+                <p class="text-slate-500 text-[10px] mt-2 font-bold uppercase">Bases y Números</p>
+            </div>
+
+            <div onclick="openEditor('bouquet')" class="option-card glass-menu p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] cursor-pointer text-center group">
+                <div class="h-24 md:h-32 flex items-center justify-center mb-4 md:mb-6">
+                    <span class="text-5xl md:text-7xl group-hover:rotate-12 transition-transform">🎈</span>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black uppercase tracking-tight">Bouquets</h3>
+                <p class="text-slate-500 text-[10px] mt-2 font-bold uppercase">Arreglos con Helio</p>
+            </div>
+
+            <div onclick="openEditor('burbuja')" class="option-card glass-menu p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] cursor-pointer text-center group">
+                <div class="h-24 md:h-32 flex items-center justify-center mb-4 md:mb-6">
+                    <div class="w-16 h-16 md:w-24 md:h-24 border-4 border-white/20 rounded-full flex items-center justify-center relative shadow-xl">
+                        <div class="absolute top-2 left-2 w-4 h-2 md:top-4 md:left-4 md:w-6 md:h-3 bg-white/10 rounded-full -rotate-45"></div>
+                        <span class="text-2xl md:text-4xl">✨</span>
+                    </div>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black uppercase tracking-tight">Burbujas</h3>
+                <p class="text-slate-500 text-[10px] mt-2 font-bold uppercase">Cristal Personalizado</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDITOR PRINCIPAL -->
+    <div id="editor-view" class="hidden-view fixed inset-0 z-50 flex items-center justify-center p-0 md:p-4">
+        <div class="glass-panel-light w-full max-w-7xl h-full md:h-[95vh] rounded-none md:rounded-[3rem] overflow-hidden flex flex-col lg:flex-row shadow-2xl text-slate-800">
+            
+            <!-- PREVIEW (SVG) - Fijo arriba en móvil -->
+            <div class="w-full lg:w-1/2 p-4 md:p-12 flex flex-col items-center border-b lg:border-b-0 lg:border-r border-slate-100 bg-white/40 preview-container">
+                <div class="w-full flex justify-between items-center mb-3 md:mb-6">
+                    <button onclick="closeEditor()" class="bg-slate-200/60 hover:bg-slate-300 px-4 md:px-6 py-1.5 md:py-2 rounded-full text-[9px] md:text-[10px] font-black uppercase text-slate-600 transition-all active:scale-90">← Volver</button>
+                    <span id="header-label" class="text-[9px] md:text-[10px] font-black bg-pink-100 text-pink-600 px-3 md:px-4 py-1.5 rounded-full uppercase tracking-widest">CATEGORÍA</span>
+                </div>
+
+                <div class="flex-1 w-full max-w-[450px] bg-white rounded-[2rem] md:rounded-[2.5rem] shadow-2xl relative border border-slate-50 overflow-hidden flex items-center justify-center">
+                    <svg id="canvas-main" viewBox="0 0 500 500" class="w-full h-full drop-shadow-2xl">
+                        <defs>
+                            <radialGradient id="balloonShine" cx="30%" cy="30%" r="50%">
+                                <stop offset="0%" stop-color="white" stop-opacity="0.3" />
+                                <stop offset="100%" stop-color="white" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <g id="draw-g"></g>
+                    </svg>
+                </div>
+
+                <!-- Resumen visible solo en Desktop -->
+                <div class="mt-8 w-full max-w-md hidden lg:block">
+                    <div id="summary-info" class="bg-slate-100/80 p-5 rounded-2xl text-[10px] text-slate-500 font-black uppercase text-center mb-6 border border-slate-200">Personaliza tu diseño</div>
+                    <button onclick="sendWhatsApp()" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl font-black shadow-xl transition-all transform hover:-translate-y-1 active:scale-95 text-sm uppercase tracking-wider">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- CONTROLES - Scrollable -->
+            <div class="w-full lg:w-1/2 p-5 md:p-12 overflow-y-auto bg-white flex flex-col">
+                
+                <!-- MENU FLOOR -->
+                <div id="sec-floor" class="category-sec hidden-view">
+                    <h2 class="text-3xl md:text-5xl font-black mb-6 md:mb-8 tracking-tighter">Floor Balloons</h2>
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Letras y Números Foil</label>
+                        <div class="grid grid-cols-5 sm:grid-cols-7 gap-1.5 mb-4 max-h-40 overflow-y-auto p-2 bg-white rounded-xl border">
+                            <script>
+                                "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(l => {
+                                    document.write(`<button onclick="selectChar('${l}')" class="char-btn btn-f" data-char="${l}">${l}</button>`);
+                                });
+                            </script>
+                        </div>
+                        <input type="color" id="color-f-char" value="#d4af37" class="w-full h-10 md:h-12 rounded-xl cursor-pointer">
+                        <button onclick="addChar('floor')" class="w-full mt-4 bg-blue-600 text-white py-3.5 md:py-4 rounded-xl font-black text-[11px] uppercase tracking-widest shadow-lg shadow-blue-200 active:scale-95 transition-transform">Agregar al Diseño</button>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Base de Globos</label>
+                        <div class="grid grid-cols-3 gap-2 md:gap-3 mb-4">
+                            <button onclick="setBase('chica')" class="type-btn b-btn" data-val="chica">CHICA</button>
+                            <button onclick="setBase('mediana')" class="type-btn b-btn active" data-val="mediana">MEDIANA</button>
+                            <button onclick="setBase('grande')" class="type-btn b-btn" data-val="grande">GRANDE</button>
+                        </div>
+                        <input type="color" id="color-f-base" value="#f472b6" class="w-full h-10 md:h-12 rounded-xl cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- MENU BOUQUET -->
+                <div id="sec-bouquet" class="category-sec hidden-view">
+                    <h2 class="text-3xl md:text-5xl font-black mb-6 md:mb-8 tracking-tighter">Bouquets</h2>
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Foil Personalizado</label>
+                        <div class="grid grid-cols-5 sm:grid-cols-7 gap-1.5 mb-4 h-32 overflow-y-auto p-2 bg-white rounded-xl border">
+                            <script>
+                                "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(l => {
+                                    document.write(`<button onclick="selectChar('${l}')" class="char-btn btn-b" data-char="${l}">${l}</button>`);
+                                });
+                            </script>
+                        </div>
+                        <input type="color" id="color-b-char" value="#c0c0c0" class="w-full h-10 md:h-12 rounded-xl cursor-pointer">
+                        <button onclick="addChar('bouquet')" class="w-full mt-4 bg-indigo-600 text-white py-3.5 md:py-4 rounded-xl font-black text-[11px] uppercase tracking-widest active:scale-95">Agregar Foil</button>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Acompañamientos</label>
+                        <div class="grid grid-cols-4 gap-2 md:gap-3 mb-4">
+                            <div onclick="setAddType('estrella')" class="type-btn a-btn" data-val="estrella">⭐</div>
+                            <div onclick="setAddType('corazon')" class="type-btn a-btn" data-val="corazon">❤️</div>
+                            <div onclick="setAddType('redondo')" class="type-btn a-btn" data-val="redondo">🔵</div>
+                            <div onclick="setAddType('latex')" class="type-btn a-btn" data-val="latex">🎈</div>
+                        </div>
+                        <input type="color" id="color-b-add" value="#3b82f6" class="w-full h-10 md:h-12 rounded-xl mb-4 cursor-pointer">
+                        <button onclick="addShapes('bouquet')" class="w-full bg-blue-500 text-white py-3.5 md:py-4 rounded-xl font-black text-[11px] uppercase active:scale-95">Añadir Globo</button>
+                    </div>
+                </div>
+
+                <!-- MENU BURBUJA -->
+                <div id="sec-burbuja" class="category-sec hidden-view">
+                    <h2 class="text-3xl md:text-5xl font-black mb-6 md:mb-8 tracking-tighter">Burbujas</h2>
+                    
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Tamaño</label>
+                        <div class="grid grid-cols-3 gap-2 md:gap-3">
+                            <button onclick="setSize('18')" class="type-btn s-btn" data-val="18">18"</button>
+                            <button onclick="setSize('24')" class="type-btn s-btn active" data-val="24">24"</button>
+                            <button onclick="setSize('36')" class="type-btn s-btn" data-val="36">36"</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Contenido Interno</label>
+                        <div class="grid grid-cols-2 gap-2 md:gap-3 mb-4">
+                            <button onclick="setContentType('papel')" class="type-btn ct-btn" data-val="papel">PAPEL</button>
+                            <button onclick="setContentType('pintura')" class="type-btn ct-btn active" data-val="pintura">PINTURA</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 md:gap-3 mb-4">
+                            <button onclick="setContentFinish('metalico')" class="type-btn cf-btn active" data-val="metalico">METÁLICO</button>
+                            <button onclick="setContentFinish('solido')" class="type-btn cf-btn" data-val="solido">SÓLIDO</button>
+                        </div>
+                        <input type="color" id="color-bur-content" value="#ec4899" class="w-full h-10 md:h-12 rounded-xl mb-2 cursor-pointer">
+                        <input type="color" id="color-bur-content2" value="#3b82f6" class="w-full h-10 md:h-12 rounded-xl mb-2 cursor-pointer">
+                    </div>
+
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Mensaje Vinyl</label>
+                        <input type="text" id="bur-msg" placeholder="Ej: ¡Feliz Cumple!" class="w-full p-3.5 border rounded-xl mb-4 font-bold outline-none ring-2 ring-transparent focus:ring-pink-200">
+                        <input type="color" id="color-bur-vinyl" value="#000000" class="w-full h-10 md:h-12 rounded-xl mb-2 cursor-pointer">
+                    </div>
+
+                    <div class="bg-slate-50 p-4 md:p-6 rounded-3xl border border-slate-100 mb-6">
+                        <label class="text-[10px] font-black text-slate-400 uppercase mb-3 block">Globos Adicionales</label>
+                        <div class="grid grid-cols-4 gap-2 md:gap-3 mb-4">
+                            <div onclick="setAddType('estrella')" class="type-btn a-btn" data-val="estrella">⭐</div>
+                            <div onclick="setAddType('corazon')" class="type-btn a-btn" data-val="corazon">❤️</div>
+                            <div onclick="setAddType('redondo')" class="type-btn a-btn" data-val="redondo">🔵</div>
+                            <div onclick="setAddType('latex')" class="type-btn a-btn" data-val="latex">🎈</div>
+                        </div>
+                        <input type="color" id="color-bur-add" value="#f472b6" class="w-full h-10 md:h-12 rounded-xl mb-4 cursor-pointer">
+                        <button onclick="addShapes('burbuja')" class="w-full bg-pink-500 text-white py-3.5 md:py-4 rounded-xl font-black text-[11px] uppercase active:scale-95">Agregar Abajo</button>
+                    </div>
+                </div>
+
+                <!-- Footer móvil fijo/final -->
+                <div class="mt-auto pt-6 space-y-4">
+                    <button onclick="resetAll()" class="w-full py-3.5 text-red-500 font-black text-[9px] md:text-[10px] uppercase tracking-widest border border-red-50 rounded-2xl hover:bg-red-50 transition-colors">Resetear Diseño</button>
+                    <div class="lg:hidden">
+                        <div id="summary-info-mob" class="bg-slate-50 p-4 rounded-xl text-[9px] text-slate-400 font-bold uppercase text-center mb-3 border">Diseño iniciado</div>
+                        <button onclick="sendWhatsApp()" class="w-full bg-green-500 text-white py-4.5 rounded-2xl font-black text-xs md:text-sm shadow-xl active:scale-95 transition-transform">COTIZAR DISEÑO POR WHATSAPP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FONDO ANIMADO
+        const bg = document.getElementById('bg-container');
+        const colors = ['#f472b6', '#3b82f6', '#d4af37', '#ffffff'];
+        for(let i=0; i<20; i++) {
+            const b = document.createElement('div');
+            b.className = 'bg-balloon';
+            const size = Math.random() * 40 + 20;
+            b.style.width = size + 'px'; b.style.height = size + 'px';
+            b.style.left = Math.random() * 100 + '%';
+            b.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            b.style.animationDuration = (Math.random() * 12 + 8) + 's';
+            b.style.animationDelay = (Math.random() * 10) + 's';
+            bg.appendChild(b);
+        }
+
+        // ESTADO GLOBAL
+        let state = {
+            current: null,
+            floor: { chars: [], base: { s: 'mediana', c: '#f472b6' } },
+            bouquet: { chars: [], shapes: [] },
+            burbuja: { size: '24', msg: '', vCol: '#000', shapes: [], content: { t: 'pintura', f: 'metalico', c: '#ec4899', c2: '#3b82f6' }, confetti: [] }
+        };
+
+        let activeChar = null;
+        let activeAdd = 'estrella';
+
+        // NAVEGACIÓN
+        function openEditor(cat) {
+            state.current = cat;
+            document.getElementById('main-menu').classList.add('hidden-view');
+            document.getElementById('editor-view').classList.remove('hidden-view');
+            document.querySelectorAll('.category-sec').forEach(s => s.classList.add('hidden-view'));
+            document.getElementById(`sec-${cat}`).classList.remove('hidden-view');
+            document.getElementById('header-label').innerText = cat.toUpperCase();
+            render();
+        }
+
+        function closeEditor() {
+            document.getElementById('editor-view').classList.add('hidden-view');
+            document.getElementById('main-menu').classList.remove('hidden-view');
+        }
+
+        // CONTROLADORES
+        function selectChar(l) {
+            activeChar = l;
+            document.querySelectorAll('.char-btn').forEach(b => b.classList.toggle('active', b.dataset.char === l));
+        }
+
+        function setBase(s) {
+            state.floor.base.s = s;
+            document.querySelectorAll('.b-btn').forEach(b => b.classList.toggle('active', b.dataset.val === s));
+            render();
+        }
+
+        function setSize(s) {
+            state.burbuja.size = s;
+            document.querySelectorAll('.s-btn').forEach(b => b.classList.toggle('active', b.dataset.val === s));
+            render();
+        }
+
+        function setAddType(t) {
+            activeAdd = t;
+            document.querySelectorAll('.a-btn').forEach(b => b.classList.toggle('active', b.dataset.val === t));
+        }
+
+        function setContentType(t) {
+            state.burbuja.content.t = t;
+            document.querySelectorAll('.ct-btn').forEach(b => b.classList.toggle('active', b.dataset.val === t));
+            render();
+        }
+
+        function setContentFinish(f) {
+            state.burbuja.content.f = f;
+            document.querySelectorAll('.cf-btn').forEach(b => b.classList.toggle('active', b.dataset.val === f));
+            render();
+        }
+
+        // AGREGAR ELEMENTOS
+        function addChar(cat) {
+            const col = cat === 'floor' ? document.getElementById('color-f-char').value : document.getElementById('color-b-char').value;
+            if(activeChar) state[cat].chars.push({ v: activeChar, c: col });
+            render();
+        }
+
+        function addShapes(cat) {
+            const colId = cat === 'bouquet' ? 'color-b-add' : 'color-bur-add';
+            const col = document.getElementById(colId).value;
+            state[cat].shapes.push({ t: activeAdd, c: col });
+            render();
+        }
+
+        // MOTOR SVG
+        function getPath(type, r, col) {
+            const edge = shadeColor(col, -20);
+            if (type === 'estrella') {
+                let p = ""; for(let i=0;i<10;i++){ let rad=i%2==0?r:r/2.2; let a=i*36*Math.PI/180; p+=`${Math.sin(a)*rad},${-Math.cos(a)*rad} `; }
+                return `<polygon points="${p}" fill="${col}" stroke="${edge}" stroke-opacity="0.25" />`;
+            } else if (type === 'corazon') {
+                return `<path d="M0,0 c-18,-25 -45,-15 -45,18 c0,25 45,45 45,45 s45,-20 45,-45 c0,-33 -27,-43 -45,-18" fill="${col}" stroke="${edge}" stroke-opacity="0.25" transform="translate(0,-15) scale(${r/35})"/>`;
+            } else if (type === 'redondo') {
+                return `<circle cx="0" cy="0" r="${r}" fill="${col}" stroke="${edge}" stroke-opacity="0.25" />`;
+            } else { // latex
+                return `<g>
+                    <ellipse cx="0" cy="0" rx="${r}" ry="${r*1.15}" fill="${col}" stroke="${edge}" stroke-opacity="0.25"/>
+                    <path d="M-5,${r*1.1} L5,${r*1.1} L0,${r*1.28} Z" fill="${edge}" />
+                    <ellipse cx="${-r*0.25}" cy="${-r*0.35}" rx="${r*0.35}" ry="${r*0.25}" fill="url(#balloonShine)" />
+                </g>`;
+            }
+        }
+
+        function render() {
+            const g = document.getElementById('draw-g');
+            const summary = document.getElementById('summary-info');
+            const summaryMob = document.getElementById('summary-info-mob');
+            let html = '', text = '';
+
+            if (state.current === 'floor') {
+                const bw = state.floor.base.s === 'chica' ? 120 : state.floor.base.s === 'mediana' ? 200 : 320;
+                const bc = document.getElementById('color-f-base').value;
+                for(let i=0; i<12; i++) {
+                    const a = (i/12) * 6.28;
+                    const jitterX = (Math.random()-0.5)*6;
+                    const jitterY = (Math.random()-0.5)*6;
+                    html += `<g transform="translate(${250 + Math.cos(a)*bw/3 + jitterX}, ${430 + Math.sin(a)*15 + jitterY})">${getPath('latex', 30, bc)}</g>`;
+                }
+                let defs = '';
+                state.floor.chars.forEach((c, i) => {
+                    const ox = (i - (state.floor.chars.length-1)/2) * 85;
+                    const gid = `foilGradF${i}`;
+                    const light = shadeColor(c.c, 35);
+                    const dark = shadeColor(c.c, -25);
+                    defs += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${light}" />
+                        <stop offset="50%" stop-color="${c.c}" />
+                        <stop offset="100%" stop-color="${dark}" />
+                    </linearGradient>`;
+                    html += `<text x="${250+ox}" y="380" text-anchor="middle" font-weight="900" font-size="120" fill="url(#${gid})" style="font-family: serif; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15))">${c.v}</text>`;
+                });
+                if (defs) html = `<defs>${defs}</defs>` + html;
+                text = `Floor: Base ${state.floor.base.s} + ${state.floor.chars.length} Foil.`;
+            } else if (state.current === 'bouquet') {
+                html += `<line x1="250" y1="450" x2="250" y2="150" stroke="#cbd5e1" stroke-dasharray="5"/>`;
+                state.bouquet.shapes.forEach((sh, i) => {
+                    const ox = Math.sin(i*2)*70;
+                    const oy = 320 - Math.floor(i/2)*50;
+                    html += `<g transform="translate(${250+ox}, ${oy})">${getPath(sh.t, 28, sh.c)}<path d="M0,28 C0,80 0,120 0,150" stroke="#cbd5e1" stroke-width="1.5" fill="none"/></g>`;
+                });
+                let defs = '';
+                state.bouquet.chars.forEach((c, i) => {
+                    const ox = (i - (state.bouquet.chars.length-1)/2) * 65;
+                    const gid = `foilGradB${i}`;
+                    const light = shadeColor(c.c, 35);
+                    const dark = shadeColor(c.c, -25);
+                    defs += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${light}" />
+                        <stop offset="50%" stop-color="${c.c}" />
+                        <stop offset="100%" stop-color="${dark}" />
+                    </linearGradient>`;
+                    html += `<text x="${250+ox}" y="100" text-anchor="middle" font-weight="900" font-size="80" fill="url(#${gid})">${c.v}</text>`;
+                });
+                if (defs) html = `<defs>${defs}</defs>` + html;
+                html += `<circle cx="250" cy="450" r="15" fill="#333" />`;
+                text = `Bouquet: ${state.bouquet.shapes.length} globos + ${state.bouquet.chars.length} foil.`;
+            } else if (state.current === 'burbuja') {
+                const rad = parseInt(state.burbuja.size) * 4;
+                const cCol = document.getElementById('color-bur-content').value;
+                const cCol2 = document.getElementById('color-bur-content2').value;
+                const vCol = document.getElementById('color-bur-vinyl').value;
+                const msg = document.getElementById('bur-msg').value;
+
+                html += `<circle cx="250" cy="200" r="${rad}" fill="rgba(255,255,255,0.05)" stroke="#e2e8f0" stroke-width="2" />`;
+                if(state.burbuja.content.t === 'pintura') {
+                    let defsB = `<defs>
+                        <radialGradient id="burContentGrad" cx="50%" cy="50%" r="70%">
+                            <stop offset="0%" stop-color="${cCol}" stop-opacity="0.4"/>
+                            <stop offset="100%" stop-color="${cCol2}" stop-opacity="0.3"/>
+                        </radialGradient>
+                    </defs>`;
+                    html = defsB + html;
+                    html += `<circle cx="250" cy="200" r="${rad-4}" fill="url(#burContentGrad)" />`;
+                } else {
+                    (state.burbuja.confetti || []).forEach((cf, i) => {
+                        const fillCol = i % 2 === 0 ? cCol : cCol2;
+                        html += `<rect x="${250+cf.x}" y="${200+cf.y}" width="10" height="10" fill="${fillCol}" opacity="0.6" transform="rotate(${cf.r}, ${250+cf.x}, ${200+cf.y})"/>`;
+                    });
+                }
+                html += `<circle cx="250" cy="200" r="${rad}" fill="url(#balloonShine)" pointer-events="none"/>`;
+                if(msg) html += `<text x="250" y="210" text-anchor="middle" font-weight="900" font-size="${rad*0.3}" fill="${vCol}">${msg}</text>`;
+                state.burbuja.shapes.forEach((ad, i) => {
+                    const ox = (i - (state.burbuja.shapes.length-1)/2) * 45;
+                    html += `<g transform="translate(${250+ox}, ${200 + rad + 20})">${getPath(ad.t, 22, ad.c)}</g>`;
+                });
+                html += `<line x1="250" y1="${200+rad}" x2="250" y2="450" stroke="#e2e8f0" />`;
+                html += `<circle cx="250" cy="450" r="15" fill="#333" />`;
+                text = `Burbuja ${state.burbuja.size}" con ${state.burbuja.content.t} ${state.burbuja.content.f}.`;
+            }
+
+            g.innerHTML = html;
+            summary.innerText = text;
+            summaryMob.innerText = text;
+        }
+
+        function resetAll() {
+            state = {
+                current: state.current,
+                floor: { chars: [], base: { s: 'mediana', c: '#f472b6' } },
+                bouquet: { chars: [], shapes: [] },
+                burbuja: { size: '24', msg: '', vCol: '#000', shapes: [], content: { t: 'pintura', f: 'metalico', c: '#ec4899', c2: '#3b82f6' }, confetti: [] }
+            };
+            render();
+        }
+
+        function sendWhatsApp() {
+            const info = document.getElementById('summary-info').innerText;
+            const wa = `https://wa.me/521XXXXXXXXXX?text=Hola%20DecoPro!%20Me%20interesa%20esta%20cotización:%20${encodeURIComponent(info)}`;
+            window.open(wa);
+        }
+
+        ['color-f-base', 'color-bur-content', 'color-bur-content2', 'color-bur-vinyl', 'bur-msg'].forEach(id => {
+            document.getElementById(id).addEventListener('input', render);
+        });
+
+        function shadeColor(hex, percent) {
+            let h = hex.replace('#','');
+            if (h.length === 3) h = h.split('').map(x=>x+x).join('');
+            const num = parseInt(h,16);
+            let r = (num >> 16) & 0xFF;
+            let g = (num >> 8) & 0xFF;
+            let b = num & 0xFF;
+            r = Math.min(255, Math.max(0, r + Math.round(255*percent/100)));
+            g = Math.min(255, Math.max(0, g + Math.round(255*percent/100)));
+            b = Math.min(255, Math.max(0, b + Math.round(255*percent/100)));
+            return '#' + ((1<<24) + (r<<16) + (g<<8) + b).toString(16).slice(1);
+        }
+
+        const originalAddChar = addChar;
+        addChar = function(cat) {
+            const col = cat === 'floor' ? document.getElementById('color-f-char').value : document.getElementById('color-b-char').value;
+            if(!activeChar) return;
+            state[cat].chars.push({ v: activeChar, c: col });
+            render();
+        };
+
+        const originalAddShapes = addShapes;
+        addShapes = function(cat) {
+            const colId = cat === 'bouquet' ? 'color-b-add' : 'color-bur-add';
+            const col = document.getElementById(colId).value;
+            if(!activeAdd) return;
+            state[cat].shapes.push({ t: activeAdd, c: col });
+            render();
+        };
+
+        const originalSetContentType = setContentType;
+        setContentType = function(t) {
+            state.burbuja.content.t = t;
+            document.querySelectorAll('.ct-btn').forEach(b => b.classList.toggle('active', b.dataset.val === t));
+            if (t === 'papel') {
+                const rad = parseInt(state.burbuja.size) * 4;
+                state.burbuja.confetti = Array.from({length: 15}).map(() => ({
+                    x: Math.random()*rad*0.8 - rad*0.4,
+                    y: Math.random()*rad*0.8 - rad*0.4,
+                    r: Math.random()*360
+                }));
+            } else {
+                state.burbuja.confetti = [];
+            }
+            render();
+        };
+    </script>
+</body>
+</html>
